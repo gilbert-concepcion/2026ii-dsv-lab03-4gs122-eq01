@@ -80,16 +80,86 @@
       Alojada en assets/fonts/: la política de seguridad del sitio solo
       admite recursos propios ('self'). Licencia SIL OFL en OFL.txt.
    --------------------------------------------------------------------- */
+@font-face {
+  font-family: "Lora";
+  src: url("../fonts/lora-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 
 
 /* ---------------------------------------------------------------------
    3. Base del documento
    --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
+body {
+  margin: 0;
+  background-color: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--fuente-cuerpo);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulo);
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 3vw + 1rem, 2.25rem);
+  margin-bottom: var(--e1);
+}
+
+h2 {
+  font-size: clamp(1.25rem, 2vw + 0.85rem, 1.75rem);
+  color: var(--primario);
+  border-bottom: 2px solid var(--primario);
+  padding-bottom: var(--e1);
+  margin-bottom: var(--e3);
+}
+
+a {
+  color: var(--primario);
+  text-underline-offset: 0.2em;
+}
 
 /* ---------------------------------------------------------------------
    4. Enlace para saltar al contenido y foco visible
    --------------------------------------------------------------------- */
+a[href="#contenido"] {
+  position: absolute;
+  left: -9999px;
+  top: var(--e2);
+  z-index: 100;
+  padding: var(--e2) var(--e3);
+  background-color: var(--acento);
+  color: var(--cabecera);
+  font-weight: 700;
+  border-radius: var(--radio-suave);
+  text-decoration: none;
+}
+
+a[href="#contenido"]:focus {
+  left: var(--e3);
+}
+
+:focus-visible {
+  outline: 3px solid var(--primario);
+  outline-offset: 2px;
+}
+
+header :focus-visible,
+footer :focus-visible {
+  outline-color: var(--acento);
+}
 
 
 /* ---------------------------------------------------------------------
