@@ -167,13 +167,84 @@ footer :focus-visible {
       Flexbox con wrap: en el teléfono, logotipo y título en una línea y
       los datos del equipo debajo; en pantallas anchas, todo en fila.
    --------------------------------------------------------------------- */
+header {
+  background-color: var(--cabecera);
+  color: var(--tinta-cabecera);
+  padding: var(--e4) var(--e3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e3);
+}
 
+header img {
+  width: 3.5rem;
+  height: 3.5rem;
+  flex-shrink: 0;
+}
+
+header hgroup {
+  flex: 1 1 12rem;
+}
+
+header hgroup p {
+  margin: 0;
+  color: var(--acento);
+  font-weight: 600;
+}
+
+header > p {
+  margin: 0;
+  margin-left: auto;
+  padding: var(--e2) var(--e3);
+  border-left: 3px solid var(--acento);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
 
 /* ---------------------------------------------------------------------
    6. Menú del sitio
       Las opciones en fila con gap; la página actual se marca con
       aria-current="page", que además la anuncia el lector de pantalla.
    --------------------------------------------------------------------- */
+nav {
+  background-color: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+  padding: var(--e2) var(--e3);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 72rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--e2) var(--e3);
+  border-radius: var(--radio-suave);
+  border: 1px solid var(--borde);
+  background-color: var(--superficie);
+  color: var(--tinta);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  border-color: var(--primario);
+}
+
+nav a[aria-current="page"] {
+  background-color: var(--primario);
+  border-color: var(--primario);
+  color: var(--superficie);
+}
 
 
 /* ---------------------------------------------------------------------
